@@ -1,15 +1,35 @@
 ---
-const navLinks = [
-  { href: "/#home", label: "Home", section: "home" },
-  { href: "/#about", label: "About", section: "about" },
-  { href: "/#experience", label: "Experience", section: "experience" },
-  { href: "/#projects", label: "Projects", section: "projects" },
-  { href: "/#contact", label: "Contact", section: "contact" },
+const { variant = "software" } = Astro.props;
+
+const softwareLinks = [
+  { href: "/software#home", label: "Home", section: "home" },
+  { href: "/software#about", label: "About", section: "about" },
+  { href: "/software#experience", label: "Experience", section: "experience" },
+  { href: "/software#projects", label: "Projects", section: "projects" },
+  { href: "/software#contact", label: "Contact", section: "contact" },
 ];
 
+const servicesLinks = [
+  { href: "#services-hero", label: "Inicio", section: "services-hero" },
+  { href: "#services-work", label: "Trabajos", section: "services-work" },
+  { href: "#services-proof", label: "Testimonios", section: "services-proof" },
+  { href: "#services-packages", label: "Paquetes", section: "services-packages" },
+  { href: "#services-contact", label: "Contacto", section: "services-contact" },
+];
+
+const isServices = variant === "services";
+const navLinks = isServices ? servicesLinks : softwareLinks;
+const brandHref = isServices ? "/services" : "/software";
+const brandAria = isServices
+  ? "Jorge Sarricolea — Servicios"
+  : "Jorge Sarricolea — Software";
+const secondaryHref = isServices ? "/software" : "/services";
+const secondaryLabel = isServices ? "Ingeniería" : "Servicios";
+const ctaHref = isServices ? "#services-contact" : "/software#contact";
+const ctaLabel = isServices ? "Cotizar" : "Say hello";
 const mobileLinks = [
   ...navLinks,
-  { href: "/services", label: "Services", section: "" },
+  { href: secondaryHref, label: secondaryLabel, section: "" },
 ];
 ---
 
@@ -19,9 +39,9 @@ const mobileLinks = [
 >
   <nav class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
     <a
-      href="/"
+      href={brandHref}
       class="group shrink-0 font-mono text-base sm:text-lg tracking-tight text-primary transition-opacity hover:opacity-90"
-      aria-label="Jorge Sarricolea — Home"
+      aria-label={brandAria}
     >
       &lt;<span class="text-white font-semibold group-hover:text-primary transition-colors">JorgeSarricolea</span> /&gt;
     </a>
@@ -47,16 +67,16 @@ const mobileLinks = [
 
     <div class="flex items-center gap-2 shrink-0">
       <a
-        href="/services"
+        href={secondaryHref}
         class="hidden sm:inline-flex text-sm font-medium text-gray-400 hover:text-white transition-colors px-2"
       >
-        Services
+        {secondaryLabel}
       </a>
       <a
-        href="/#contact"
+        href={ctaHref}
         class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 text-white text-sm font-semibold transition-all duration-200 hover:shadow-primary hover:-translate-y-px"
       >
-        Say hello
+        {ctaLabel}
       </a>
 
       <button
@@ -112,10 +132,10 @@ const mobileLinks = [
       ))
     }
     <a
-      href="/#contact"
+      href={ctaHref}
       class="mobile-nav-link mt-4 flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3.5 text-base font-semibold text-white transition-colors hover:bg-primary/90"
     >
-      Say hello
+      {ctaLabel}
     </a>
   </nav>
 </div>

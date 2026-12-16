@@ -1,83 +1,401 @@
 ---
-import Header from "@/components/Header.astro";
-import Home from "@/components/Home.astro";
-import About from "@/components/About.astro";
-import Experience from "@/components/Experience.astro";
-import Projects from "@/components/Projects.astro";
-import Contact from "@/components/Contact.astro";
-import Footer from "@/components/Footer.astro";
-import SlideNav from "@/components/SlideNav.astro";
+const siteUrl = "https://jorgesarricolea.com";
+const waNumber = "5219381095593";
+const waHref = (text: string) =>
+  `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
 
-const homeSlides = [
-  { id: "home", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-  { id: "contact", label: "Contact" },
+const title = "Jorge Sarricolea | Páginas web para negocios en Mérida";
+const description =
+  "Páginas web listas para WhatsApp y Google. Para negocios locales en Mérida y Yucatán: $800 de arranque y $200 al mes. Habla directo conmigo.";
+
+const work = [
+  {
+    name: "Cerrajería love's",
+    type: "Cerrajería · Mérida",
+    href: "https://cerrajeria-love-s.vercel.app",
+    image: "/img/work/cerrajeria-love.jpg",
+  },
+  {
+    name: "Soluciones Técnicas DC",
+    type: "Plomería · Mérida",
+    href: "https://soluciones-tecnicas-dc.vercel.app",
+    image: "/img/work/plomeria.jpg",
+  },
+  {
+    name: "Imperquimia CaucelMID",
+    type: "Impermeabilizante · Caucel",
+    href: "https://imperquimia-caucelmid.vercel.app",
+    image: "/img/work/imperquimia.jpg",
+  },
+  {
+    name: "La casa del pintor",
+    type: "Pintura · Yucatán",
+    href: "https://la-casa-del-pintor-de-yucatan.vercel.app",
+    image: "/img/work/pintor.jpg",
+  },
 ];
+
+const testimonials = [
+  {
+    quote:
+      "Nos entregaron a tiempo y sin fricciones. La comunicación fue directa y el resultado quedó listo para operar.",
+    who: "Comité organizador",
+    where: "Congreso académico internacional",
+  },
+  {
+    quote:
+      "Profesional y rápido. Cumplió el alcance sin sorpresas y la plataforma quedó estable en producción.",
+    who: "Equipo de producto",
+    where: "Startup fintech",
+  },
+  {
+    quote:
+      "Pasamos de procesos manuales a algo claro. Entregables concretos y seguimiento cercano en todo el proyecto.",
+    who: "Responsable de negocio",
+    where: "Proyecto enterprise",
+  },
+];
+
+const benefits = [
+  {
+    title: "Lista para WhatsApp",
+    body: "Botón grande para escribirte o llamarte. El cliente no se pierde buscando cómo contactarte.",
+  },
+  {
+    title: "Se ve bien en el celular",
+    body: "La mayoría te encuentra desde el teléfono. La página está pensada para eso primero.",
+  },
+  {
+    title: "Con tu negocio, no plantillas genéricas",
+    body: "Usamos tu oficio, zona y datos reales. Queda con cara de tu negocio, no de plantilla barata.",
+  },
+  {
+    title: "No te dejo tirado",
+    body: "El plan mensual cubre hosting y cambios chicos: textos, fotos, horarios y WhatsApp.",
+  },
+];
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "Jorge Sarricolea",
+      description,
+      inLanguage: "es-MX",
+      publisher: { "@id": `${siteUrl}/#person` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: "Jorge Sarricolea",
+      url: siteUrl,
+      image: `${siteUrl}/og.jpg`,
+      jobTitle: "Diseño de páginas web para negocios locales",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Mérida",
+        addressRegion: "Yucatán",
+        addressCountry: "MX",
+      },
+      sameAs: [`https://wa.me/${waNumber}`],
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${siteUrl}/#service`,
+      name: "Páginas web para negocios locales",
+      url: siteUrl,
+      image: `${siteUrl}/og.jpg`,
+      description,
+      areaServed: ["Mérida", "Yucatán", "México"],
+      provider: { "@id": `${siteUrl}/#person` },
+      offers: [
+        {
+          "@type": "Offer",
+          name: "Página web lista (arranque)",
+          price: "800",
+          priceCurrency: "MXN",
+        },
+        {
+          "@type": "Offer",
+          name: "Mantenimiento mensual",
+          price: "200",
+          priceCurrency: "MXN",
+        },
+      ],
+    },
+  ],
+};
 ---
 
-<html lang="en">
+<html lang="es-MX">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://jorgesarricolea.com/" />
-    <meta property="og:title" content="Jorge Sarricolea — Software Engineer" />
-    <meta property="og:description" content="Senior Full-Stack Engineer · React, TypeScript, NestJS · 5+ Years Remote" />
-    <meta property="og:image" content="/img/cartoon_jorge.png" />
-    <meta name="description" content="Jorge Sarricolea — Full-stack engineer (React, TypeScript, NestJS). 5+ years building scalable web and mobile apps remotely." />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="keywords"
+      content="páginas web Mérida, landing page Yucatán, página para WhatsApp, sitio para negocio local, Jorge Sarricolea"
+    />
+    <meta name="author" content="Jorge Sarricolea" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0a3d3a" />
+    <link rel="canonical" href={`${siteUrl}/`} />
+    <link rel="alternate" hreflang="es-MX" href={`${siteUrl}/`} />
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
 
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="Jorge Sarricolea" />
+    <meta property="og:url" content={`${siteUrl}/`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${siteUrl}/og.jpg`} />
+    <meta property="og:image:secure_url" content={`${siteUrl}/og.jpg`} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Jorge Sarricolea — páginas web para negocios locales en Mérida"
     />
 
-    <script src="@/js/Typed.js"></script>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${siteUrl}/og.jpg`} />
+    <meta
+      name="twitter:image:alt"
+      content="Jorge Sarricolea — páginas web para negocios locales en Mérida"
+    />
 
-    <title>Jorge Sarricolea — Software Engineer</title>
+    <link rel="image_src" href={`${siteUrl}/og.jpg`} />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Outfit:wght@400;500;650&display=swap"
+      rel="stylesheet"
+    />
   </head>
 
-  <body class="bg-dark text-white antialiased selection:bg-primary/30 selection:text-white">
-    <Header />
-    <SlideNav slides={homeSlides} />
+  <body class="trust-page">
+    <header class="trust-hero">
+      <div class="trust-hero__media" aria-hidden="true">
+        <img
+          src="/img/main_photo.png"
+          alt=""
+          width="1024"
+          height="1024"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="trust-hero__veil" aria-hidden="true"></div>
 
-    <div id="slide-scroll" class="slide-scroll">
-      <section id="home" class="slide-section is-active" data-slide-index="0">
-        <Home />
-      </section>
+      <div class="trust-shell trust-nav">
+        <a class="trust-nav__brand" href="/">Jorge Sarricolea</a>
+        <nav class="trust-nav__links" aria-label="Secciones">
+          <a class="trust-nav__link" href="#testimonios">Testimonios</a>
+          <a class="trust-nav__link" href="#trabajo">Ejemplos</a>
+          <a class="trust-nav__link" href="#precios">Precios</a>
+        </nav>
+      </div>
 
-      <section id="about" class="slide-section slide-section--scrollable" data-slide-index="1">
-        <About />
-      </section>
-
-      <section id="experience" class="slide-section slide-section--scrollable" data-slide-index="2">
-        <Experience />
-      </section>
-
-      <section id="projects" class="slide-section slide-section--scrollable" data-slide-index="3">
-        <Projects />
-      </section>
-
-      <section id="contact" class="slide-section slide-section--footer" data-slide-index="4">
-        <div class="slide-section__main">
-          <Contact />
+      <div class="trust-shell trust-hero__content">
+        <h1 class="trust-hero__brand">Jorge Sarricolea</h1>
+        <p class="trust-hero__headline">
+          Páginas web que ayudan a tu negocio a vender por WhatsApp.
+        </p>
+        <p class="trust-hero__lede">
+          Si en Maps no tienes sitio — o el que tienes no genera llamadas — te armo una página
+          clara, con tu zona y tu teléfono, lista para compartir hoy.
+        </p>
+        <div class="trust-cta-row">
+          <a
+            class="trust-cta"
+            href={waHref("Hola Jorge, vi tu perfil y quiero una página para mi negocio.")}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Quiero mi página
+          </a>
+          <a class="trust-cta trust-cta--ghost" href="#testimonios">Ver testimonios</a>
         </div>
-        <Footer />
+      </div>
+    </header>
+
+    <main>
+      <section class="trust-section" id="beneficios">
+        <div class="trust-shell">
+          <p class="trust-section__eyebrow">Para qué sirve</p>
+          <h2 class="trust-section__title">Más clientes encontrándote. Menos fricción para contactarte.</h2>
+          <p class="trust-section__lede">
+            Una página corta y seria que se ve bien cuando la mandas por WhatsApp o cuando alguien
+            te busca en Google.
+          </p>
+          <div class="trust-steps trust-steps--four">
+            {
+              benefits.map((item) => (
+                <article class="trust-step">
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
       </section>
-    </div>
+
+      <section class="trust-section" id="testimonios" style="padding-top: 1rem;">
+        <div class="trust-shell">
+          <p class="trust-section__eyebrow">Testimonios</p>
+          <h2 class="trust-section__title">Lo que dicen quienes ya trabajaron conmigo.</h2>
+          <p class="trust-section__lede">
+            Experiencia real en proyectos digitales: entrega a tiempo, comunicación directa y
+            resultados listos para usarse.
+          </p>
+          <div class="trust-quotes">
+            {
+              testimonials.map((t) => (
+                <blockquote class="trust-quote">
+                  <p>“{t.quote}”</p>
+                  <footer>
+                    <strong>{t.who}</strong>
+                    <span>{t.where}</span>
+                  </footer>
+                </blockquote>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-section" id="trabajo" style="padding-top: 1rem;">
+        <div class="trust-shell">
+          <p class="trust-section__eyebrow">Ejemplos de venta</p>
+          <h2 class="trust-section__title">Así se ve una página para un negocio local.</h2>
+          <p class="trust-section__lede">
+            Demos vivas para oficios en Yucatán. Entra, ábrelas en el celular y fíjate en el botón
+            de WhatsApp.
+          </p>
+          <div class="trust-work">
+            {
+              work.map((item) => (
+                <a href={item.href} target="_blank" rel="noopener noreferrer">
+                  <div class="trust-work__figure">
+                    <img
+                      src={item.image}
+                      alt={`Ejemplo de página: ${item.name}`}
+                      loading="lazy"
+                      width="1200"
+                      height="750"
+                    />
+                  </div>
+                  <div class="trust-work__meta">
+                    <strong>{item.name}</strong>
+                    <span>{item.type}</span>
+                  </div>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-section" id="como" style="padding-top: 1rem;">
+        <div class="trust-shell">
+          <p class="trust-section__eyebrow">Proceso de venta</p>
+          <h2 class="trust-section__title">Del WhatsApp a tu página activa.</h2>
+          <div class="trust-steps">
+            <article class="trust-step">
+              <h3>Me escribes</h3>
+              <p>Me cuentas el negocio y te paso la propuesta clara: qué incluye y cuánto cuesta.</p>
+            </article>
+            <article class="trust-step">
+              <h3>Formalizamos</h3>
+              <p>
+                Con $1,000 ($800 + primer mes) activamos tu página. Te paso el dato de pago por
+                WhatsApp.
+              </p>
+            </article>
+            <article class="trust-step">
+              <h3>Seguimos juntos</h3>
+              <p>Cada mes $200: hosting y cambios de textos, fotos, horarios o WhatsApp.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-section" id="precios">
+        <div class="trust-shell trust-panel">
+          <div class="trust-panel__grid">
+            <div>
+              <p class="trust-section__eyebrow">Precio</p>
+              <h2 class="trust-section__title">Sin letras chiquitas.</h2>
+              <p class="trust-section__lede" style="margin-bottom: 0.75rem;">
+                <strong>$800</strong> una vez por la página como queda.
+                <strong> $200</strong> al mes (hosting + ajustes chicos).
+                Lo más sencillo: <strong>$1,000</strong> para dejarla activa este mes.
+              </p>
+              <p class="trust-section__lede" style="margin-bottom: 0;">
+                Si luego quieres algo más grande (sección nueva o rediseño), te cotizo aparte.
+              </p>
+            </div>
+            <div>
+              <p class="trust-price">
+                $1,000
+                <span>activa este mes · luego $200 / mes</span>
+              </p>
+              <div class="trust-cta-row" style="margin-top: 1.25rem;">
+                <a
+                  class="trust-cta"
+                  href={waHref("Hola Jorge, quiero formalizar. ¿Me pasas el dato de pago?")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Formalizar por WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="trust-footer" id="contacto">
+      <div class="trust-shell">
+        <div class="trust-footer__row">
+          <div>
+            <h2 class="trust-section__title" style="margin: 0;">¿Listo para tener tu página?</h2>
+            <p>Mérida, Yucatán · Te respondo yo, por WhatsApp.</p>
+          </div>
+          <a
+            class="trust-cta"
+            href={waHref("Hola Jorge, vi tu perfil de ventas y me interesa una página.")}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Escribirme ahora
+          </a>
+        </div>
+        <p class="trust-footer__note">
+          Jorge Sarricolea · Páginas para negocios locales ·
+          <a href="/services">Servicios y testimonios</a>
+          ·
+          <a href="/software">Perfil de ingeniería</a>
+        </p>
+      </div>
+    </footer>
   </body>
 </html>
 
-<script>
-  import "@/js/scrollMotion.js";
-</script>
-
-<style is:global>
-  @import "@/styles/slides.css";
-
-  html {
-    scroll-behavior: smooth;
-  }
+<style>
+  @import "../styles/trust.css";
 </style>

@@ -1,0 +1,554 @@
+---
+const siteUrl = "https://jorgesarricolea.com";
+const pageUrl = `${siteUrl}/brief`;
+const title = "Brief para tu landing page";
+const description =
+  "Completa los datos de tu negocio para afinar tu página. Formulario privado.";
+---
+
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="googlebot" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0a3d3a" />
+    <link rel="canonical" href={pageUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Outfit:wght@400;500;650&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="trust-page brief-page">
+    <header class="brief-top">
+      <div class="trust-shell brief-top__inner">
+        <a class="brief-top__brand" href="/services">Jorge Sarricolea</a>
+        <p class="brief-top__tag">Formulario privado · no está en el menú</p>
+      </div>
+    </header>
+
+    <main class="trust-shell brief-main">
+      <header class="brief-intro">
+        <p class="trust-section__eyebrow">Brief LP</p>
+        <h1 class="trust-section__title">Brief para tu landing page</h1>
+        <p class="trust-section__lede">
+          Completa lo que tengas. No hace falta que esté perfecto: con esto afinamos tu página. Si
+          algo no aplica, déjalo en blanco o escribe “no aplica”.
+        </p>
+      </header>
+
+      <form id="brief-form" class="brief-form" novalidate>
+        <input
+          class="brief-honeypot"
+          type="text"
+          name="company_website"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+        />
+
+        <section class="brief-block">
+          <h2>Datos del negocio</h2>
+          <label>
+            Nombre comercial (como quieres que aparezca)
+            <input name="business_name" type="text" autocomplete="organization" required />
+          </label>
+          <label>
+            Tipo de servicio / oficio
+            <input
+              name="service_type"
+              type="text"
+              placeholder="ej. plomería, electricista, cerrajería, climas"
+            />
+          </label>
+          <label>
+            Ciudad / zona principal
+            <input name="city" type="text" />
+          </label>
+          <label>
+            Zonas que atiendes
+            <input name="service_areas" type="text" placeholder="colonias, municipios o toda la zona" />
+          </label>
+          <label>
+            Dirección física (o “solo a domicilio”)
+            <input name="address" type="text" />
+          </label>
+          <label>
+            Horario de atención
+            <textarea name="hours" rows="2" placeholder="días y horas; si atiendes urgencias, indícalo"></textarea>
+          </label>
+        </section>
+
+        <section class="brief-block">
+          <h2>Contacto</h2>
+          <label>
+            WhatsApp principal (con lada)
+            <input name="whatsapp" type="tel" inputmode="tel" placeholder="999 123 4567" required />
+          </label>
+          <label>
+            Botón principal de la página
+            <select name="primary_cta">
+              <option value="">Elige una opción</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="llamada">Llamada</option>
+              <option value="ambos">Ambos</option>
+            </select>
+          </label>
+          <label>
+            Teléfono para llamadas (si es distinto)
+            <input name="phone" type="tel" inputmode="tel" />
+          </label>
+          <label>
+            Correo (opcional)
+            <input name="email" type="email" autocomplete="email" />
+          </label>
+          <label>
+            Redes sociales (Instagram, Facebook, TikTok — link o @)
+            <textarea name="socials" rows="2"></textarea>
+          </label>
+        </section>
+
+        <section class="brief-block">
+          <h2>Servicios</h2>
+          <label>
+            Servicios a destacar (4 a 8, uno por línea)
+            <textarea name="services" rows="5"></textarea>
+          </label>
+          <label>
+            Servicio que NO ofreces y quieres aclarar
+            <input name="not_offered" type="text" />
+          </label>
+          <label>
+            ¿Atiendes urgencias el mismo día?
+            <textarea name="same_day" rows="2" placeholder="sí / no / depende — explica"></textarea>
+          </label>
+        </section>
+
+        <section class="brief-block">
+          <h2>Mensaje de la página</h2>
+          <label>
+            Frase principal (1 línea fuerte)
+            <input name="headline" type="text" />
+          </label>
+          <label>
+            Texto de apoyo (1 o 2 oraciones)
+            <textarea name="support_copy" rows="3"></textarea>
+          </label>
+          <label>
+            Texto del botón principal
+            <input name="cta_label" type="text" placeholder='ej. “Cotizar por WhatsApp”' />
+          </label>
+          <label>
+            Tres razones para elegirte (una por línea)
+            <textarea name="reasons" rows="3"></textarea>
+          </label>
+        </section>
+
+        <section class="brief-block">
+          <h2>Marca y estilo</h2>
+          <label>
+            ¿Tienes logo?
+            <select name="has_logo">
+              <option value="">Elige</option>
+              <option value="si">Sí (lo mando por WhatsApp)</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+          <label>
+            Colores de marca
+            <input name="brand_colors" type="text" placeholder='ej. “azul fuerte y blanco” o hex' />
+          </label>
+          <label>
+            Look preferido
+            <select name="look">
+              <option value="">Elige</option>
+              <option value="urgente">Urgente / rápido</option>
+              <option value="elegante">Elegante / premium</option>
+              <option value="limpio">Limpio / simple</option>
+            </select>
+          </label>
+          <label>
+            Algo que NO quieres que se vea
+            <textarea name="avoid" rows="2"></textarea>
+          </label>
+        </section>
+
+        <section class="brief-block">
+          <h2>Fotos y materiales</h2>
+          <label>
+            ¿Puedes compartir fotos reales de trabajos?
+            <select name="real_photos">
+              <option value="">Elige</option>
+              <option value="si">Sí (por WhatsApp)</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+          <label>
+            ¿Usamos fotos de Google Maps / reseñas?
+            <select name="use_maps_photos">
+              <option value="">Elige</option>
+              <option value="si">Sí</option>
+              <option value="no">No</option>
+              <option value="no_se">No sé</option>
+            </select>
+          </label>
+          <label>
+            Otros archivos útiles
+            <input name="other_files" type="text" placeholder="tarjeta, flyer, menú, PDF…" />
+          </label>
+        </section>
+
+        <section class="brief-block">
+          <h2>Preguntas frecuentes</h2>
+          <p class="brief-hint">Hasta 3 preguntas que te hacen mucho tus clientes.</p>
+          <div class="brief-faq" data-faq>
+            <label>
+              Pregunta 1
+              <input name="faq_q1" type="text" />
+            </label>
+            <label>
+              Respuesta 1
+              <textarea name="faq_a1" rows="2"></textarea>
+            </label>
+            <label>
+              Pregunta 2
+              <input name="faq_q2" type="text" />
+            </label>
+            <label>
+              Respuesta 2
+              <textarea name="faq_a2" rows="2"></textarea>
+            </label>
+            <label>
+              Pregunta 3
+              <input name="faq_q3" type="text" />
+            </label>
+            <label>
+              Respuesta 3
+              <textarea name="faq_a3" rows="2"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="brief-block">
+          <h2>Confianza y prueba social</h2>
+          <label>
+            Calificación o número de reseñas en Google
+            <input name="google_rating" type="text" />
+          </label>
+          <label>
+            Testimonios (nombre + frase corta)
+            <textarea name="testimonials" rows="3"></textarea>
+          </label>
+          <label>
+            Años de experiencia o dato fuerte (opcional)
+            <input name="experience" type="text" />
+          </label>
+        </section>
+
+        <section class="brief-block">
+          <h2>Ideas y cambios</h2>
+          <label>
+            Si ya viste una muestra, ¿qué te gusta y qué cambiarías?
+            <textarea name="sample_feedback" rows="3"></textarea>
+          </label>
+          <label>
+            Algo especial (promoción, garantía, zonas, pago, factura)
+            <textarea name="special_requests" rows="2"></textarea>
+          </label>
+          <label>
+            Otras ideas o notas
+            <textarea name="notes" rows="3"></textarea>
+          </label>
+        </section>
+
+        <section class="brief-block">
+          <h2>Para formalizar (opcional)</h2>
+          <label>
+            Nombre de la persona de contacto
+            <input name="contact_name" type="text" autocomplete="name" />
+          </label>
+          <label>
+            Mejor horario para una llamada corta
+            <input name="call_window" type="text" />
+          </label>
+          <label>
+            Fecha en la que te gustaría tener la página lista
+            <input name="target_date" type="text" />
+          </label>
+        </section>
+
+        <div class="brief-actions">
+          <button class="trust-cta" type="submit" id="brief-submit">Enviar brief</button>
+          <p class="brief-status" id="brief-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div class="brief-done" id="brief-done" hidden>
+        <h2 class="trust-section__title">Listo. Ya lo recibí.</h2>
+        <p class="trust-section__lede">
+          Con esto afinamos tu página. Si quieres, mándame fotos o logo por WhatsApp.
+        </p>
+        <a
+          class="trust-cta"
+          href="https://wa.me/5219381095593?text=Hola%20Jorge%2C%20ya%20envi%C3%A9%20el%20brief."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Avisarme por WhatsApp
+        </a>
+      </div>
+    </main>
+
+    <footer class="brief-foot">
+      <div class="trust-shell">
+        <p>
+          Jorge Sarricolea ·
+          <a href="/services">Servicios</a>
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      const form = document.getElementById("brief-form");
+      const statusEl = document.getElementById("brief-status");
+      const submitBtn = document.getElementById("brief-submit");
+      const done = document.getElementById("brief-done");
+
+      function faqFromForm(data) {
+        const pairs = [
+          [data.faq_q1, data.faq_a1],
+          [data.faq_q2, data.faq_a2],
+          [data.faq_q3, data.faq_a3],
+        ]
+          .filter(([q, a]) => (q && q.trim()) || (a && a.trim()))
+          .map(([q, a]) => ({ question: (q || "").trim(), answer: (a || "").trim() }));
+        return pairs;
+      }
+
+      form?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!(form instanceof HTMLFormElement)) return;
+
+        const raw = Object.fromEntries(new FormData(form).entries());
+        const payload = {
+          ...raw,
+          faq: faqFromForm(raw),
+        };
+        delete payload.faq_q1;
+        delete payload.faq_a1;
+        delete payload.faq_q2;
+        delete payload.faq_a2;
+        delete payload.faq_q3;
+        delete payload.faq_a3;
+
+        statusEl.textContent = "Enviando…";
+        submitBtn?.setAttribute("disabled", "true");
+
+        try {
+          const res = await fetch("/api/brief", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const json = await res.json().catch(() => ({}));
+          if (!res.ok || !json.ok) {
+            throw new Error(json.error || "No se pudo guardar");
+          }
+          form.hidden = true;
+          if (done) done.hidden = false;
+          statusEl.textContent = "";
+        } catch (err) {
+          statusEl.textContent =
+            err instanceof Error
+              ? `No se pudo enviar: ${err.message}. Intenta de nuevo o escríbeme por WhatsApp.`
+              : "No se pudo enviar. Intenta de nuevo.";
+          submitBtn?.removeAttribute("disabled");
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  @import "../styles/trust.css";
+
+  .brief-page {
+    padding-bottom: 4rem;
+  }
+
+  .brief-top {
+    padding: 1.25rem 0 0.5rem;
+    border-bottom: 1px solid rgba(20, 32, 28, 0.08);
+    background: rgba(247, 243, 235, 0.7);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .brief-top__inner {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .brief-top__brand {
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: 1.2rem;
+    text-decoration: none;
+    color: var(--sea-deep);
+  }
+
+  .brief-top__tag {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    opacity: 0.85;
+  }
+
+  .brief-main {
+    padding: 2.5rem 0 1rem;
+  }
+
+  .brief-intro {
+    max-width: 40rem;
+    margin-bottom: 2rem;
+  }
+
+  .brief-form {
+    display: grid;
+    gap: 1.75rem;
+    max-width: 42rem;
+  }
+
+  .brief-block {
+    display: grid;
+    gap: 0.95rem;
+    padding-top: 0.25rem;
+    border-top: 1px solid rgba(20, 32, 28, 0.1);
+  }
+
+  .brief-block h2 {
+    margin: 0.75rem 0 0.15rem;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 650;
+    color: var(--sea-deep);
+    letter-spacing: -0.02em;
+  }
+
+  .brief-hint {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  .brief-form label {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  .brief-form input,
+  .brief-form textarea,
+  .brief-form select {
+    width: 100%;
+    border: 1px solid rgba(20, 32, 28, 0.16);
+    border-radius: 10px;
+    background: rgba(255, 252, 246, 0.9);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 400;
+    padding: 0.7rem 0.85rem;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .brief-form textarea {
+    resize: vertical;
+    min-height: 2.75rem;
+  }
+
+  .brief-form input:focus,
+  .brief-form textarea:focus,
+  .brief-form select:focus {
+    border-color: var(--sea);
+    box-shadow: 0 0 0 3px rgba(15, 92, 86, 0.15);
+  }
+
+  .brief-honeypot {
+    position: absolute !important;
+    left: -9999px !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  .brief-faq {
+    display: grid;
+    gap: 0.95rem;
+  }
+
+  .brief-actions {
+    display: grid;
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+  }
+
+  .brief-actions .trust-cta {
+    justify-self: start;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .brief-actions .trust-cta[disabled] {
+    opacity: 0.6;
+    cursor: wait;
+  }
+
+  .brief-status {
+    margin: 0;
+    min-height: 1.25rem;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+
+  .brief-done {
+    max-width: 36rem;
+    display: grid;
+    gap: 1rem;
+    padding: 1rem 0 2rem;
+  }
+
+  .brief-done .trust-cta {
+    justify-self: start;
+  }
+
+  .brief-foot {
+    margin-top: 2rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid rgba(20, 32, 28, 0.08);
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  .brief-foot a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+</style>

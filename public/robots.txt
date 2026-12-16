@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /brief
+Disallow: /brief/
+
+Sitemap: https://jorgesarricolea.com/sitemap.xml

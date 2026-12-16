@@ -1,0 +1,149 @@
+---
+const title = "Briefs recibidos";
+---
+
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="theme-color" content="#0a3d3a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Outfit:wght@400;500;650&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="trust-page brief-page">
+    <main class="trust-shell brief-main">
+      <header class="brief-intro">
+        <p class="trust-section__eyebrow">Privado</p>
+        <h1 class="trust-section__title">Briefs recibidos</h1>
+        <p class="trust-section__lede">
+          Abre con <code>?token=TU_BRIEF_ADMIN_TOKEN</code>. Solo tú.
+        </p>
+      </header>
+
+      <p class="brief-status" id="status" role="status">Cargando…</p>
+      <div id="list" class="inbox-list"></div>
+    </main>
+
+    <script>
+      const params = new URLSearchParams(location.search);
+      const token = params.get("token") || "";
+      const statusEl = document.getElementById("status");
+      const listEl = document.getElementById("list");
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      }
+
+      async function load() {
+        if (!token) {
+          statusEl.textContent = "Falta ?token=… en la URL.";
+          return;
+        }
+
+        const res = await fetch(`/api/brief?token=${encodeURIComponent(token)}`);
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) {
+          statusEl.textContent = `No se pudo cargar: ${json.error || res.status}`;
+          return;
+        }
+
+        const briefs = json.briefs || [];
+        statusEl.textContent = `${briefs.length} brief(s).`;
+        listEl.innerHTML = briefs
+          .map((row) => {
+            const when = row.created_at
+              ? new Date(row.created_at).toLocaleString("es-MX")
+              : "";
+            const payload = JSON.stringify(row.payload || {}, null, 2);
+            return `<article class="inbox-item">
+              <header>
+                <strong>${escapeHtml(row.business_name || "(sin nombre)")}</strong>
+                <span>${escapeHtml(when)}</span>
+              </header>
+              <p>WA: ${escapeHtml(row.whatsapp || "—")} · Contacto: ${escapeHtml(row.contact_name || "—")} · ${escapeHtml(row.city || "")}</p>
+              <details>
+                <summary>Ver payload</summary>
+                <pre>${escapeHtml(payload)}</pre>
+              </details>
+            </article>`;
+          })
+          .join("");
+      }
+
+      load().catch((err) => {
+        statusEl.textContent = err instanceof Error ? err.message : "Error";
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  @import "../../styles/trust.css";
+
+  .brief-main {
+    padding: 2.5rem 0 3rem;
+  }
+
+  .brief-intro {
+    max-width: 40rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .brief-status {
+    color: var(--ink-soft);
+  }
+
+  .inbox-list {
+    display: grid;
+    gap: 1rem;
+    max-width: 48rem;
+  }
+
+  .inbox-item {
+    padding: 1rem 0;
+    border-top: 1px solid rgba(20, 32, 28, 0.1);
+  }
+
+  .inbox-item header {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.35rem;
+  }
+
+  .inbox-item strong {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--sea-deep);
+  }
+
+  .inbox-item span,
+  .inbox-item p {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+  }
+
+  .inbox-item pre {
+    overflow: auto;
+    background: rgba(20, 32, 28, 0.05);
+    padding: 0.85rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+  }
+
+  code {
+    font-size: 0.9em;
+  }
+</style>
