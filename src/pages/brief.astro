@@ -3,7 +3,7 @@ const siteUrl = "https://jorgesarricolea.com";
 const pageUrl = `${siteUrl}/brief`;
 const title = "Brief para tu landing page";
 const description =
-  "Completa los datos de tu negocio para afinar tu página. Formulario privado.";
+  "Completa los datos de tu negocio para afinar tu página web.";
 ---
 
 <html lang="es-MX">
@@ -32,14 +32,21 @@ const description =
     <header class="brief-top">
       <div class="trust-shell brief-top__inner">
         <a class="brief-top__brand" href="/services">Jorge Sarricolea</a>
-        <p class="brief-top__tag">Formulario privado · no está en el menú</p>
+        <a
+          class="brief-top__help"
+          href="https://wa.me/5219381095593?text=Hola%20Jorge%2C%20tengo%20una%20duda%20del%20brief."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ¿Dudas? Escríbeme
+        </a>
       </div>
     </header>
 
     <main class="trust-shell brief-main">
       <header class="brief-intro">
-        <p class="trust-section__eyebrow">Brief LP</p>
-        <h1 class="trust-section__title">Brief para tu landing page</h1>
+        <p class="trust-section__eyebrow">Tu página</p>
+        <h1 class="trust-section__title">Cuéntame de tu negocio</h1>
         <p class="trust-section__lede">
           Completa lo que tengas. No hace falta que esté perfecto: con esto afinamos tu página. Si
           algo no aplica, déjalo en blanco o escribe “no aplica”.
@@ -411,11 +418,18 @@ const description =
     color: var(--sea-deep);
   }
 
-  .brief-top__tag {
+  .brief-top__help {
     margin: 0;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
+    font-weight: 500;
     color: var(--ink-soft);
-    opacity: 0.85;
+    text-decoration: none;
+    text-underline-offset: 0.15em;
+  }
+
+  .brief-top__help:hover {
+    color: var(--sea-deep);
+    text-decoration: underline;
   }
 
   .brief-main {
