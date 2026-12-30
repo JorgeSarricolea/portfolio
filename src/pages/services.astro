@@ -1,7 +1,7 @@
 ---
 const siteUrl = "https://jorgesarricolea.com";
 const pageUrl = `${siteUrl}/services`;
-const ogImage = `${siteUrl}/og-services.jpg?v=3`;
+const ogImage = `${siteUrl}/og-services.jpg?v=4`;
 const waNumber = "5219381095593";
 const waHref = (text: string) =>
   `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
@@ -101,7 +101,7 @@ const jsonLd = {
       url: pageUrl,
       image: ogImage,
       description,
-      areaServed: ["Mérida", "Yucatán", "México"],
+      areaServed: { "@type": "Country", name: "México" },
       provider: {
         "@type": "Person",
         name: "Jorge Sarricolea",
@@ -121,7 +121,7 @@ const jsonLd = {
     <meta name="description" content={description} />
     <meta
       name="keywords"
-      content="páginas web Mérida, landing page negocio local, testimonios, WhatsApp, Jorge Sarricolea, Yucatán"
+      content="páginas web México, landing page negocio local, testimonios, WhatsApp, Jorge Sarricolea"
     />
     <meta name="author" content="Jorge Sarricolea" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
